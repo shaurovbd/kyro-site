@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYRO Browser — Privacy Policy</title>
+<meta name="description" content="Privacy policy of KYRO Browser: what stays on your computer and what is sent, and to whom.">
+<style>
+  :root { --bg:#0b0b22; --card:#13132e; --line:#26264a; --text:#e8e8f4; --muted:#a3a3c2; --accent:#8b7bff; --green:#22f5a0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 "Segoe UI", "Nirmala UI", system-ui, sans-serif; }
+  main { max-width:780px; margin:0 auto; padding:48px 22px 80px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  header svg { width:44px; height:44px; flex:none; }
+  h1 { font-size:28px; margin:0; letter-spacing:.2px; }
+  .date { color:var(--muted); margin:0 0 22px; font-size:14px; }
+  nav.lang { display:flex; gap:8px; margin-bottom:28px; }
+  nav.lang a { color:var(--text); text-decoration:none; border:1px solid var(--line); padding:6px 14px; border-radius:999px; font-size:14px; }
+  nav.lang a:hover { border-color:var(--accent); }
+  .summary { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--green); border-radius:12px; padding:16px 20px; margin:0 0 30px; }
+  .summary p { margin:0; }
+  h2 { font-size:20px; margin:36px 0 10px; }
+  h3 { font-size:17px; margin:22px 0 6px; color:#cfcfff; }
+  p, li { color:var(--text); }
+  ul { padding-left:22px; margin:6px 0 12px; }
+  li { margin:4px 0; }
+  .muted { color:var(--muted); }
+  a { color:var(--accent); }
+  hr { border:0; border-top:1px solid var(--line); margin:56px 0 40px; }
+  table { width:100%; border-collapse:collapse; margin:10px 0 16px; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  section[lang="bn"] { font-size:17px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="-14 -14 468 468" aria-hidden="true"><defs><linearGradient id="g" x1="60" y1="0" x2="380" y2="440" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22F5A0"/><stop offset=".3" stop-color="#4F6BFF"/><stop offset=".48" stop-color="#E100FF"/><stop offset=".7" stop-color="#7B5CFF"/><stop offset="1" stop-color="#00E5E0"/></linearGradient></defs><polyline points="155,85 155,17 20,17 20,288 286,17 420,17 20,420 420,420 286,284 420,152" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>KYRO Browser — Privacy Policy</h1>
+  </header>
+  <p class="date">Last updated: 14 December 2026 · সর্বশেষ হালনাগাদ: ১৪ ডিসেম্বর ২০২৬</p>
+  <nav class="lang"><a href="#en">English</a><a href="#bn">বাংলা</a></nav>
+
+  <!-- ───────── English ───────── -->
+  <section id="en" lang="en">
+    <div class="summary"><p><strong>In short:</strong> KYRO has no accounts, no analytics, no ads and no servers of its own. Your history, bookmarks, passwords and Family Guard settings stay on your computer. Data leaves your computer only when you use a feature that needs another service (a search engine, page translation, the websites you visit), and only to that service.</p></div>
+
+    <h2>1. Who we are</h2>
+    <p>KYRO Browser ("KYRO", "we") is a web browser for Windows with built-in privacy protection and parental controls (Family Guard). This policy explains what data KYRO handles and where it goes.</p>
+
+    <h2>2. Data that stays on your computer</h2>
+    <p>KYRO stores the following only on your own computer, in your Windows user folder. We never receive it.</p>
+    <ul>
+      <li><strong>Browsing data:</strong> history, bookmarks, open tabs, downloads list, site icons and site permissions.</li>
+      <li><strong>Saved passwords:</strong> only when you choose "Save". They are encrypted with Windows (DPAPI), so they can't be read on another computer or another Windows account. Showing a password needs Windows Hello or your Windows PIN.</li>
+      <li><strong>Settings:</strong> search engine, theme, language and other preferences.</li>
+      <li><strong>Family Guard:</strong>
+        <ul>
+          <li>child profiles, rules, time limits and daily usage time;</li>
+          <li>blocked-site records and requests from children;</li>
+          <li>security alerts for the parent. One alert notes when another browser's window is open while a child profile is active. KYRO only checks whether such a window exists; it does not read, close or block other programs.</li>
+        </ul>
+        The parent PIN is stored only as a salted hash (Argon2).</li>
+      <li><strong>A technical log</strong> (start, exit and error lines) used only for troubleshooting. It contains no browsing history.</li>
+    </ul>
+    <p>The list of blocked categories (adult content, gambling and others) and the ad and tracker filter lists are built into KYRO. Checking a site against them happens on your computer, without contacting any server.</p>
+
+    <h2>3. Data that is sent, and to whom</h2>
+    <table>
+      <tr><th>When you…</th><th>What is sent</th><th>To</th></tr>
+      <tr><td>visit a website</td><td>the normal web request, like any browser. KYRO blocks known ads and trackers, removes common tracking parameters from links, and sends the "Global Privacy Control" signal (<code>Sec-GPC: 1</code>).</td><td>that website</td></tr>
+      <tr><td>search from the address bar</td><td>your search words</td><td>the search engine you chose (Google, DuckDuckGo, Bing or Brave Search)</td></tr>
+      <tr><td>translate a page</td><td>the visible text of that page (not its address and not your cookies)</td><td>Google Translate</td></tr>
+      <tr><td>download a video with KYRO's video button</td><td>the video file's address, the page address as Referer and the browser's User-Agent (no cookies)</td><td>the server that hosts the video</td></tr>
+      <tr><td>open WhatsApp, Messenger or Telegram in the sidebar</td><td>whatever you do there</td><td>that service</td></tr>
+    </table>
+    <p>Each of these services has its own privacy policy.</p>
+    <p>KYRO shows web pages through Microsoft Edge WebView2, a part of Windows. Microsoft's handling of WebView2 is covered by the <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>.</p>
+
+    <h2>4. What we do not do</h2>
+    <ul>
+      <li>No user accounts and no sign-in to KYRO.</li>
+      <li>No analytics, telemetry, crash uploads or usage tracking.</li>
+      <li>No advertising, and we never sell or share data.</li>
+      <li>No syncing of your data to any cloud.</li>
+    </ul>
+
+    <h2>5. Children</h2>
+    <p>Family Guard is set up and managed by a parent on the family's own computer. Information about a child (name entered by the parent, age group, usage time and blocked-site records) is stored only on that computer. It is visible only in the parent profile, which is protected by the parent PIN. We do not collect any information from children.</p>
+
+    <h2>6. Your control</h2>
+    <ul>
+      <li>Clear browsing data at any time in <em>Settings</em>.</li>
+      <li>Delete saved passwords, child profiles and security alerts in KYRO.</li>
+      <li>Uninstalling the Microsoft Store version of KYRO removes all of its data from your computer.</li>
+      <li>Because we hold no data about you, there is nothing for us to export or delete on our side.</li>
+    </ul>
+
+    <h2>7. Changes</h2>
+    <p>If a new KYRO feature changes what data is sent, we will update this page and its date before that version is released.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions about privacy: <a href="mailto:zhasan02@gmail.com">zhasan02@gmail.com</a></p>
+  </section>
+
+  <hr>
+
+  <!-- ───────── বাংলা ───────── -->
+  <section id="bn" lang="bn">
+    <div class="summary"><p><strong>সংক্ষেপে:</strong> KYRO-র কোনো অ্যাকাউন্ট নেই, কোনো অ্যানালিটিক্স নেই, বিজ্ঞাপন নেই, নিজের কোনো সার্ভারও নেই। আপনার history, bookmark, password আর Family Guard-এর সেটিংস আপনার কম্পিউটারেই থাকে। কিছু তথ্য বাইরে যায় শুধু তখন, যখন আপনি এমন কোনো ফিচার ব্যবহার করেন যার জন্য অন্য কোনো সেবা লাগে, যেমন সার্চ ইঞ্জিন, পেজ অনুবাদ বা যে ওয়েবসাইট খুলছেন। তখনও তথ্য যায় শুধু সেই সেবার কাছে।</p></div>
+
+    <h2>১. আমরা কারা</h2>
+    <p>KYRO Browser ("KYRO", "আমরা") Windows-এর একটা ওয়েব ব্রাউজার। এতে প্রাইভেসি সুরক্ষা আর বাচ্চাদের জন্য অভিভাবকের নিয়ন্ত্রণ (Family Guard) আগে থেকেই আছে। KYRO কী তথ্য ব্যবহার করে আর সেই তথ্য কোথায় যায়, এই পাতায় তা বলা আছে।</p>
+
+    <h2>২. যা আপনার কম্পিউটারেই থাকে</h2>
+    <p>নিচের সবকিছু KYRO শুধু আপনার কম্পিউটারে, আপনার Windows ব্যবহারকারীর ফোল্ডারে রাখে। এর কিছুই আমাদের কাছে আসে না।</p>
+    <ul>
+      <li><strong>ব্রাউজিং ডাটা:</strong> history, bookmark, খোলা ট্যাব, ডাউনলোডের তালিকা, সাইটের আইকন আর সাইটের অনুমতি।</li>
+      <li><strong>সেভ করা password:</strong> শুধু আপনি "সেভ করুন" চাপলে রাখা হয়। Windows (DPAPI) দিয়ে এনক্রিপ্ট করা থাকে, তাই অন্য কম্পিউটারে বা অন্য Windows অ্যাকাউন্টে খোলা যায় না। password দেখাতে Windows Hello বা Windows PIN লাগে।</li>
+      <li><strong>সেটিংস:</strong> সার্চ ইঞ্জিন, থিম, ভাষা আর অন্যান্য পছন্দ।</li>
+      <li><strong>Family Guard:</strong>
+        <ul>
+          <li>বাচ্চাদের প্রোফাইল, নিয়ম, সময়সীমা আর প্রতিদিনের ব্যবহারের সময়;</li>
+          <li>আটকানো সাইটের হিসাব আর বাচ্চাদের অনুরোধ;</li>
+          <li>অভিভাবকের জন্য নিরাপত্তা সতর্কবার্তা। বাচ্চার প্রোফাইল চালু থাকার সময় অন্য কোনো ব্রাউজারের জানালা খোলা থাকলে সেটাও লেখা থাকে। KYRO শুধু দেখে এমন জানালা আছে কি না; অন্য কোনো প্রোগ্রাম পড়ে না, বন্ধ করে না, আটকায়ও না।</li>
+        </ul>
+        অভিভাবকের PIN সরাসরি রাখা হয় না, শুধু salt দেওয়া hash (Argon2) হিসেবে থাকে।</li>
+      <li><strong>একটা কারিগরি লগ</strong> (চালু, বন্ধ আর ত্রুটির লাইন), শুধু সমস্যা খোঁজার জন্য। এতে browsing history থাকে না।</li>
+    </ul>
+    <p>আটকানো ক্যাটাগরির তালিকা (প্রাপ্তবয়স্কদের কনটেন্ট, জুয়া ইত্যাদি) আর বিজ্ঞাপন ও ট্র্যাকারের ফিল্টার তালিকা KYRO-র ভেতরেই দেওয়া আছে। কোনো সাইট আটকানো কি না, তা আপনার কম্পিউটারেই যাচাই হয়, কোনো সার্ভারে জিজ্ঞেস করা হয় না।</p>
+
+    <h2>৩. যা বাইরে যায়, আর কার কাছে</h2>
+    <table>
+      <tr><th>আপনি যখন…</th><th>কী যায়</th><th>কার কাছে</th></tr>
+      <tr><td>কোনো ওয়েবসাইট খোলেন</td><td>যেকোনো ব্রাউজারের মতো সাধারণ ওয়েব রিকোয়েস্ট। KYRO চেনা বিজ্ঞাপন আর ট্র্যাকার আটকায়, লিংক থেকে সাধারণ ট্র্যাকিং প্যারামিটার মুছে দেয়, আর "Global Privacy Control" সংকেত (<code>Sec-GPC: 1</code>) পাঠায়।</td><td>সেই ওয়েবসাইট</td></tr>
+      <tr><td>ঠিকানার ঘর থেকে সার্চ করেন</td><td>আপনার সার্চের শব্দ</td><td>আপনার বেছে নেওয়া সার্চ ইঞ্জিন (Google, DuckDuckGo, Bing বা Brave Search)</td></tr>
+      <tr><td>পেজ অনুবাদ করেন</td><td>পেজে দেখা যাওয়া লেখা (পেজের ঠিকানা বা আপনার কুকি নয়)</td><td>Google Translate</td></tr>
+      <tr><td>KYRO-র ভিডিও বোতাম দিয়ে ভিডিও নামান</td><td>ভিডিও ফাইলের ঠিকানা, Referer হিসেবে পেজের ঠিকানা আর ব্রাউজারের User-Agent (কুকি নয়)</td><td>যে সার্ভারে ভিডিওটা আছে</td></tr>
+      <tr><td>সাইডবারে WhatsApp, Messenger বা Telegram খোলেন</td><td>সেখানে আপনি যা করেন</td><td>সেই সেবা</td></tr>
+    </table>
+    <p>এই সেবাগুলোর প্রত্যেকটার নিজস্ব privacy policy আছে।</p>
+    <p>KYRO ওয়েব পেজ দেখায় Microsoft Edge WebView2 দিয়ে, যা Windows-এর একটা অংশ। WebView2-এর ক্ষেত্রে Microsoft-এর নিয়ম <a href="https://privacy.microsoft.com/privacystatement">Microsoft Privacy Statement</a>-এ বলা আছে।</p>
+
+    <h2>৪. আমরা যা করি না</h2>
+    <ul>
+      <li>কোনো অ্যাকাউন্ট নেই, KYRO-তে সাইন-ইনও নেই।</li>
+      <li>কোনো অ্যানালিটিক্স, টেলিমেট্রি, ক্র্যাশ রিপোর্ট পাঠানো বা ব্যবহারের ওপর নজরদারি নেই।</li>
+      <li>কোনো বিজ্ঞাপন নেই। আমরা কখনো কোনো তথ্য বিক্রি করি না, কাউকে দিইও না।</li>
+      <li>আপনার ডাটা কোনো ক্লাউডে sync হয় না।</li>
+    </ul>
+
+    <h2>৫. বাচ্চারা</h2>
+    <p>Family Guard চালু ও পরিচালনা করেন অভিভাবক, পরিবারের নিজের কম্পিউটারে। বাচ্চার তথ্য (অভিভাবকের দেওয়া নাম, বয়সের দল, ব্যবহারের সময় আর আটকানো সাইটের হিসাব) শুধু সেই কম্পিউটারেই থাকে। এসব দেখা যায় শুধু অভিভাবকের প্রোফাইল থেকে, যা অভিভাবকের PIN দিয়ে সুরক্ষিত। আমরা বাচ্চাদের কাছ থেকে কোনো তথ্য সংগ্রহ করি না।</p>
+
+    <h2>৬. নিয়ন্ত্রণ আপনার হাতে</h2>
+    <ul>
+      <li><em>সেটিংস</em> থেকে যেকোনো সময় ব্রাউজিং ডাটা মুছতে পারেন।</li>
+      <li>সেভ করা password, বাচ্চার প্রোফাইল আর নিরাপত্তা সতর্কবার্তা KYRO-র ভেতর থেকেই মোছা যায়।</li>
+      <li>Microsoft Store থেকে নেওয়া KYRO আনইনস্টল করলে তার সব ডাটা কম্পিউটার থেকে মুছে যায়।</li>
+      <li>আপনার কোনো তথ্য আমাদের কাছে নেই, তাই আমাদের দিক থেকে export বা মোছার মতো কিছু নেই।</li>
+    </ul>
+
+    <h2>৭. পরিবর্তন</h2>
+    <p>নতুন কোনো ফিচারের কারণে বাইরে পাঠানো তথ্য বদলালে, সেই সংস্করণ আসার আগেই এই পাতা আর এর তারিখ হালনাগাদ করা হবে।</p>
+
+    <h2>৮. যোগাযোগ</h2>
+    <p>প্রাইভেসি নিয়ে প্রশ্ন থাকলে লিখুন: <a href="mailto:zhasan02@gmail.com">zhasan02@gmail.com</a></p>
+  </section>
+</main>
+</body>
+</html>
