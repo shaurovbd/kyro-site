@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="bn" data-lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYRO Browser — বাচ্চাদের জন্য নিরাপদ, সবার জন্য প্রাইভেট</title>
+<meta name="description" content="KYRO is a free Windows browser that blocks ads and trackers and gives children their own protected profile with site filters, daily time limits and bedtime. Made in Bangladesh.">
+<meta property="og:title" content="KYRO Browser">
+<meta property="og:description" content="বাচ্চা ইন্টারনেটে কী দেখবে, ঠিক করবেন আপনি। A private Windows browser with Family Guard.">
+<meta property="og:image" content="https://shaurovbd.github.io/kyro-site/img/block-bn.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-14 -14 468 468'%3E%3Cpolyline points='155,85 155,17 20,17 20,288 286,17 420,17 20,420 420,420 286,284 420,152' fill='none' stroke='%237B5CFF' stroke-width='40' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+  // ভাষা: আগে বেছে নেওয়া, নইলে #en/#bn, নইলে ব্রাউজারের ভাষা। এই সাইট কোনো কুকি বা ট্র্যাকার ব্যবহার করে না।
+  (function () {
+    var saved = null; try { saved = localStorage.getItem('kyro-lang'); } catch (e) {}
+    var hash = location.hash === '#en' ? 'en' : location.hash === '#bn' ? 'bn' : null;
+    var nav = (navigator.language || '').toLowerCase().indexOf('bn') === 0 ? 'bn' : 'en';
+    var l = hash || saved || nav;
+    document.documentElement.dataset.lang = l; document.documentElement.lang = l;
+  })();
+</script>
+<style>
+  :root {
+    --night: #0b0b22;
+    --deep: #15143a;
+    --line: #2a2858;
+    --text: #ecebff;
+    --muted: #a6a4cc;
+    --violet: #7b5cff;
+    --mint: #22f5a0;
+    --grad: linear-gradient(120deg, #22f5a0 0%, #4f6bff 30%, #e100ff 48%, #7b5cff 70%, #00e5e0 100%);
+    --font: "Nirmala UI", "Noto Sans Bengali", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --display: "Nirmala UI", "Noto Sans Bengali", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--night); color: var(--text); font: 17px/1.7 var(--font); -webkit-font-smoothing: antialiased; }
+  html[data-lang="bn"] [lang="en"], html[data-lang="en"] [lang="bn"] { display: none !important; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; }
+
+  /* ── উপরের সারি ── */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 600 22px/1 var(--display); letter-spacing: 4px; }
+  .brand svg { width: 34px; height: 34px; }
+  .langs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
+  .langs button { font: inherit; font-size: 14px; color: var(--muted); background: none; border: 0; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--deep); color: var(--text); }
+
+  /* ── শুরু: দিগন্তের আলো (নতুন ট্যাবের সেই গ্রহের বাঁক) ── */
+  .hero { position: relative; padding: 48px 0 0; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  h1 { font: 700 clamp(38px, 5.2vw, 64px)/1.18 var(--display); margin: 0 0 22px; letter-spacing: -0.5px; text-wrap: balance; }
+  html[data-lang="bn"] h1 { line-height: 1.32; letter-spacing: 0; }
+  .lede { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 34em; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 14px; }
+  .btn.main { background: var(--violet); color: #fff; box-shadow: 0 10px 40px -10px rgba(123, 92, 255, .8); }
+  .btn.main:hover { background: #8d72ff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--violet); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .note { width: 100%; font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+  .shot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(123, 92, 255, .12); }
+  .hero .shot { position: relative; z-index: 1; }
+  .horizon { position: relative; height: 220px; margin-top: -120px; pointer-events: none; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+  .horizon::before { content: ""; position: absolute; left: 50%; top: 110px; width: 220vw; height: 220vw; transform: translateX(-50%); border-radius: 50%;
+    background: linear-gradient(180deg, #3b2b94 0, #211a5c 36px, var(--night) 108px);
+    box-shadow: 0 -2px 0 rgba(160, 140, 255, .55), 0 -40px 120px -20px rgba(123, 92, 255, .65); }
+
+  /* ── অংশ ── */
+  section { padding: 96px 0; }
+  .band { background: #1a1647; position: relative; }
+  h2 { font: 700 clamp(30px, 3.6vw, 44px)/1.25 var(--display); margin: 0 0 16px; text-wrap: balance; }
+  html[data-lang="bn"] h2 { line-height: 1.38; }
+  .intro { color: var(--muted); font-size: 18px; max-width: 40em; margin: 0 0 48px; }
+
+  /* Family Guard: বড় ছবি, পাশে নিয়মের তালিকা */
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 56px; align-items: start; }
+  .rules { list-style: none; margin: 0; padding: 0; }
+  .rules li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .rules li:first-child { padding-top: 0; }
+  .rules svg { width: 24px; height: 24px; color: var(--mint); margin-top: 3px; }
+  .rules b { display: block; font-size: 18px; font-weight: 600; margin-bottom: 2px; }
+  .rules span { color: var(--muted); font-size: 16px; }
+
+  /* বাচ্চার চোখে: দুটো ছবি পাশাপাশি */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: 15px; margin-top: 14px; max-width: 34em; }
+
+  /* প্রাইভেসি: থাকে বনাম যায়, এই তুলনাটাই আসল তথ্য */
+  .ledger { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .ledger > div { padding: 32px 34px; }
+  .ledger > div + div { border-left: 1px solid var(--line); background: rgba(255, 255, 255, .02); }
+  .ledger h3 { font: 600 20px/1.4 var(--display); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  .ledger h3 i { width: 10px; height: 10px; border-radius: 50%; background: var(--mint); flex: none; }
+  .ledger > div + div h3 i { background: #ffb547; }
+  .ledger ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .ledger li { margin: 7px 0; }
+  .ledger li b { color: var(--text); font-weight: 600; }
+  .after { margin-top: 22px; color: var(--muted); font-size: 16px; }
+  .after a { color: var(--text); text-underline-offset: 3px; }
+
+  /* প্রশ্ন */
+  .faq { max-width: 780px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 20px 36px 20px 0; font-weight: 600; font-size: 18px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-size: 26px; font-weight: 300; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 22px; color: var(--muted); max-width: 40em; }
+
+  /* শেষ */
+  .last { text-align: center; padding: 110px 0 90px; }
+  .last h2 { margin-bottom: 14px; }
+  .last p { color: var(--muted); margin: 0 auto 30px; max-width: 32em; }
+  .last .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 26px; justify-content: space-between; }
+  footer nav { display: flex; gap: 22px; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .hero-grid, .split, .pair, .ledger { grid-template-columns: 1fr; }
+    .hero-grid { gap: 40px; }
+    .ledger > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    section { padding: 72px 0; }
+    .horizon { height: 160px; margin-top: -90px; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .lede { font-size: 17px; }
+    .ledger > div { padding: 24px 22px; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#" aria-label="KYRO">
+    <svg viewBox="-14 -14 468 468" aria-hidden="true"><defs><linearGradient id="kg" x1="60" y1="0" x2="380" y2="440" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22F5A0"/><stop offset=".3" stop-color="#4F6BFF"/><stop offset=".48" stop-color="#E100FF"/><stop offset=".7" stop-color="#7B5CFF"/><stop offset="1" stop-color="#00E5E0"/></linearGradient></defs><polyline points="155,85 155,17 20,17 20,288 286,17 420,17 20,420 420,420 286,284 420,152" fill="none" stroke="url(#kg)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    KYRO
+  </a>
+  <div class="langs" role="group" aria-label="Language / ভাষা">
+    <button type="button" data-set="bn">বাংলা</button>
+    <button type="button" data-set="en">English</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 lang="bn">বাচ্চা ইন্টারনেটে কী দেখবে, ঠিক করবেন আপনি।</h1>
+        <h1 lang="en">You decide what your child sees online.</h1>
+        <p class="lede" lang="bn">KYRO একটা Windows ব্রাউজার। <strong>সবার জন্য</strong> বিজ্ঞাপন আর ট্র্যাকার আটকায়। আর <strong>বাচ্চার নিজের প্রোফাইলে</strong> খারাপ সাইট, দিনের সময়সীমা আর ঘুমের সময় নিজেই সামলায়, আপনাকে পাশে বসে থাকতে হয় না।</p>
+        <p class="lede" lang="en">KYRO is a Windows browser that blocks ads and trackers <strong>for everyone</strong>. On <strong>your child's own profile</strong> it also blocks harmful sites, keeps a daily time limit and locks at bedtime, without you sitting next to them.</p>
+        <div class="cta">
+          <!-- Store-এ এলে: href বদলে Store-এর লিংক, আর লেখা "Microsoft Store থেকে নিন" -->
+          <a class="btn main" href="mailto:zhasan02@gmail.com?subject=KYRO%20early%20access">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.5 1.3L21 21v-8.4h-9.5zm0-15.6v7.3H21V3z"/></svg>
+            <span lang="bn">আগে পেতে ইমেইল করুন</span><span lang="en">Email for early access</span>
+          </a>
+          <a class="btn ghost" href="#family"><span lang="bn">কীভাবে কাজ করে</span><span lang="en">See how it works</span></a>
+          <p class="note" lang="bn">বিনামূল্যে · Windows 10 ও 11 · শীঘ্রই Microsoft Store-এ</p>
+          <p class="note" lang="en">Free · Windows 10 and 11 · Coming soon to the Microsoft Store</p>
+        </div>
+      </div>
+      <div>
+        <img class="shot" lang="bn" src="img/block-bn.jpg" width="1400" height="876" alt="বাচ্চার প্রোফাইলে জুয়ার সাইট খুললে KYRO বলে: এই সাইটটি তোমার জন্য উপযুক্ত নয়, সাথে অভিভাবকের কাছে অনুমতি চাওয়ার বোতাম।">
+        <img class="shot" lang="en" src="img/block-en.jpg" width="1400" height="876" alt="On a child profile, a gambling site shows: This site isn't suitable for you, with a button to ask a parent for permission.">
+      </div>
+    </div>
+    <div class="horizon" aria-hidden="true"></div>
+  </div>
+
+  <section id="family">
+    <div class="wrap">
+      <h2 lang="bn">প্রতিটা বাচ্চার নিজের প্রোফাইল, নিজের নিয়ম</h2>
+      <h2 lang="en">Each child gets a profile with their own rules</h2>
+      <p class="intro" lang="bn">বয়স বেছে নিলেই নিয়মগুলো আগে থেকে বসানো থাকে। পরে যেকোনো সময় বদলাতে পারেন। নিয়ম বদলাতে বা বাচ্চার প্রোফাইল থেকে বের হতে আপনার PIN লাগে।</p>
+      <p class="intro" lang="en">Pick an age group and sensible rules are set for you. Change them any time. Leaving a child profile or changing its rules needs your parent PIN.</p>
+      <div class="split">
+        <div>
+          <img class="shot" lang="bn" src="img/family-bn.jpg" width="1400" height="876" loading="lazy" alt="অভিভাবকের প্যানেল: বাচ্চার আজকের ব্যবহার, ৭ দিনে ব্লক হওয়া সাইট, দৈনিক ২ ঘণ্টার সময়সীমা আর রাত ৯টা থেকে সকাল ৭টা ঘুমের সময়।">
+          <img class="shot" lang="en" src="img/family-en.jpg" width="1400" height="876" loading="lazy" alt="The parent panel: today's usage, sites blocked in the last 7 days, a 2-hour daily limit and bedtime from 9 PM to 7 AM.">
+        </div>
+        <ul class="rules">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z M9 12l2 2 4-4"/></svg>
+            <div lang="bn"><b>খারাপ সাইট আটকায়</b><span>প্রাপ্তবয়স্কদের কনটেন্ট, জুয়া, মাদক, সহিংসতা, আর নিয়ম এড়ানোর Proxy/VPN সাইট। চাইলে শুধু আপনার অনুমোদিত সাইট খোলার মোডও আছে।</span></div>
+            <div lang="en"><b>Blocks harmful sites</b><span>Adult content, gambling, drugs, violence, and the proxy and VPN sites used to get around the rules. For young children there's an approved-sites-only mode.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div lang="bn"><b>দিনের সময়সীমা</b><span>৩০ মিনিট থেকে ৩ ঘণ্টা। শেষ হওয়ার ৫ মিনিট আগে বাচ্চা সতর্কবার্তা পায়, তারপর ব্রাউজার থেমে যায়।</span></div>
+            <div lang="en"><b>Daily time limit</b><span>From 30 minutes to 3 hours. Your child gets a warning 5 minutes before time runs out, then browsing stops.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <div lang="bn"><b>ঘুমের সময় লক</b><span>যেমন রাত ৯টা থেকে সকাল ৭টা, এই সময়ে ব্রাউজার খোলে না।</span></div>
+            <div lang="en"><b>Bedtime lock</b><span>For example from 9 PM to 7 AM, the browser stays locked.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div lang="bn"><b>নিরাপদ সার্চ আর YouTube</b><span>Google, Bing আর DuckDuckGo-তে SafeSearch সবসময় চালু, YouTube চলে Restricted Mode-এ। আপনার দেওয়া নিষিদ্ধ শব্দে সার্চও কাজ করে না।</span></div>
+            <div lang="en"><b>Safe search and YouTube</b><span>SafeSearch is always on and YouTube runs in Restricted Mode. Searches for words you've blocked return nothing.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <div lang="bn"><b>বাচ্চা অনুমতি চাইতে পারে</b><span>দরকারি কোনো সাইট আটকে গেলে বা আরও সময় লাগলে বাচ্চা এক ক্লিকে চায়। অনুরোধটা আপনার প্যানেলে আসে, আপনি রাজি হলেই খুলে যায়।</span></div>
+            <div lang="en"><b>Your child can ask</b><span>If a useful site is blocked or they need more time, they ask with one click. The request appears in your panel, and it opens once you approve it.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a5 5 0 0 1 5 5c0 4 2 5 2 6H5c0-1 2-2 2-6a5 5 0 0 1 5-5zm-2 14a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <div lang="bn"><b>অন্য ব্রাউজার খুললে জানায়</b><span>বাচ্চার প্রোফাইল চালু থাকার সময় Chrome বা Edge খোলা হলে আপনার প্যানেলে লেখা থাকে। KYRO অন্য কোনো প্রোগ্রাম বন্ধ করে না, তাই বড়দের কাজে বাধা পড়ে না।</span></div>
+            <div lang="en"><b>Tells you about other browsers</b><span>If Chrome or Edge is opened while a child profile is active, it shows up in your panel. KYRO never closes other programs, so grown-ups on the same PC aren't interrupted.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2 lang="bn">বাচ্চা যা দেখে</h2>
+      <h2 lang="en">What your child sees</h2>
+      <p class="intro" lang="bn">বকাঝকা নয়, পরিষ্কার কারণ আর পরের ধাপ। উপরের ডান কোণে সবসময় দেখা যায় আজ আর কতক্ষণ বাকি।</p>
+      <p class="intro" lang="en">No scolding, just a clear reason and what to do next. The top corner always shows how much time is left today.</p>
+      <div class="pair">
+        <figure>
+          <img class="shot" lang="bn" src="img/child-bn.jpg" width="1400" height="876" loading="lazy" alt="বাচ্চার প্রোফাইলের নতুন ট্যাব, উপরে Family Guard আর বাকি সময় দেখাচ্ছে।">
+          <img class="shot" lang="en" src="img/child-en.jpg" width="1400" height="876" loading="lazy" alt="A child profile's new tab, with Family Guard and the time left shown at the top.">
+          <figcaption lang="bn">নিজের প্রোফাইল, নিজের history আর লগইন। বড়দের ব্রাউজিং বাচ্চার প্রোফাইলে দেখা যায় না।</figcaption>
+          <figcaption lang="en">Their own profile, with their own history and logins, kept apart from yours.</figcaption>
+        </figure>
+        <figure>
+          <img class="shot" lang="bn" src="img/block-bn.jpg" width="1400" height="876" loading="lazy" alt="আটকানো সাইটের পাতা: কারণ জুয়া ও বেটিং।">
+          <img class="shot" lang="en" src="img/block-en.jpg" width="1400" height="876" loading="lazy" alt="Blocked page: reason gambling and betting.">
+          <figcaption lang="bn">কেন আটকানো হলো তা লেখা থাকে, আর অভিভাবকের কাছে অনুমতি চাওয়ার বোতাম।</figcaption>
+          <figcaption lang="en">It says why the site was blocked, with a button to ask a parent.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2 lang="bn">আপনার ডাটা আপনার কম্পিউটারেই থাকে</h2>
+      <h2 lang="en">Your data stays on your computer</h2>
+      <p class="intro" lang="bn">KYRO-র কোনো অ্যাকাউন্ট নেই, নিজের কোনো সার্ভার নেই, কোনো অ্যানালিটিক্সও নেই। এই ওয়েবসাইটেও কোনো ট্র্যাকার নেই।</p>
+      <p class="intro" lang="en">KYRO has no accounts, no servers of its own and no analytics. This website has no trackers either.</p>
+      <div class="ledger">
+        <div>
+          <h3><i></i><span lang="bn">শুধু আপনার কম্পিউটারে</span><span lang="en">Only on your computer</span></h3>
+          <ul lang="bn">
+            <li><b>History, bookmark, খোলা ট্যাব</b></li>
+            <li><b>Password,</b> Windows দিয়ে এনক্রিপ্ট করা। দেখতে Windows Hello লাগে।</li>
+            <li><b>Family Guard-এর নিয়ম আর ব্যবহারের হিসাব।</b> PIN রাখা হয় শুধু hash হিসেবে।</li>
+            <li><b>ব্লক তালিকা,</b> KYRO-র ভেতরেই। কোন সাইট খুললেন, তা যাচাইয়ের জন্য কোথাও পাঠানো হয় না।</li>
+          </ul>
+          <ul lang="en">
+            <li><b>History, bookmarks and open tabs</b></li>
+            <li><b>Passwords,</b> encrypted by Windows. Showing one needs Windows Hello.</li>
+            <li><b>Family Guard rules and usage time.</b> The PIN is stored only as a hash.</li>
+            <li><b>Block lists,</b> built into KYRO. The sites you visit are never sent anywhere to be checked.</li>
+          </ul>
+        </div>
+        <div>
+          <h3><i></i><span lang="bn">বাইরে যায় শুধু যখন আপনি চান</span><span lang="en">Sent only when you use it</span></h3>
+          <ul lang="bn">
+            <li><b>সার্চের শব্দ,</b> আপনার বেছে নেওয়া সার্চ ইঞ্জিনে</li>
+            <li><b>পেজের লেখা,</b> অনুবাদ চাইলে Google Translate-এ</li>
+            <li><b>সাধারণ ওয়েব রিকোয়েস্ট,</b> যে সাইট খুলছেন সেখানে, বিজ্ঞাপন আর ট্র্যাকার বাদ দিয়ে</li>
+          </ul>
+          <ul lang="en">
+            <li><b>Search words,</b> to the search engine you chose</li>
+            <li><b>Page text,</b> to Google Translate when you translate a page</li>
+            <li><b>Normal web requests,</b> to the site you open, minus ads and trackers</li>
+          </ul>
+        </div>
+      </div>
+      <p class="after" lang="bn">বিস্তারিত: <a href="privacy.html#bn">প্রাইভেসি নীতি</a></p>
+      <p class="after" lang="en">Details: <a href="privacy.html#en">Privacy policy</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap faq">
+      <h2 lang="bn">প্রশ্ন</h2>
+      <h2 lang="en">Questions</h2>
+      <details>
+        <summary lang="bn">KYRO কি বিনামূল্যে?</summary><summary lang="en">Is KYRO free?</summary>
+        <p lang="bn">হ্যাঁ। কোনো বিজ্ঞাপন নেই, আপনার তথ্য বিক্রিও হয় না।</p>
+        <p lang="en">Yes. There are no ads, and your data is never sold.</p>
+      </details>
+      <details>
+        <summary lang="bn">কোন কম্পিউটারে চলে?</summary><summary lang="en">What does it run on?</summary>
+        <p lang="bn">Windows 10 আর Windows 11। Mac, Android বা iPhone-এর সংস্করণ এখনো নেই।</p>
+        <p lang="en">Windows 10 and Windows 11. There is no Mac, Android or iPhone version yet.</p>
+      </details>
+      <details>
+        <summary lang="bn">বাচ্চা Chrome খুলে নিয়ম এড়িয়ে যেতে পারবে না?</summary><summary lang="en">Can't my child just open Chrome instead?</summary>
+        <p lang="bn">Family Guard-এর নিয়ম কাজ করে KYRO-র ভেতরে। KYRO অন্য ব্রাউজার বন্ধ করে না, কারণ একই কম্পিউটারে বড়রাও কাজ করেন। তবে বাচ্চার প্রোফাইল চালু থাকার সময় অন্য ব্রাউজার খোলা হলে আপনার প্যানেলে লেখা থাকে। পুরোপুরি আটকাতে চাইলে বাচ্চার জন্য আলাদা Windows অ্যাকাউন্ট করে সেখানে শুধু KYRO রাখুন।</p>
+        <p lang="en">Family Guard's rules apply inside KYRO. KYRO doesn't close other browsers, because grown-ups use the same computer. If another browser is opened while a child profile is active, your panel shows it. To fully prevent it, give your child their own Windows account with only KYRO on it.</p>
+      </details>
+      <details>
+        <summary lang="bn">বাংলায় চলে?</summary><summary lang="en">Is it available in Bangla?</summary>
+        <p lang="bn">হ্যাঁ, পুরো ব্রাউজার বাংলা আর ইংরেজিতে। বিদেশি ভাষার পেজ এক ক্লিকে বাংলায় অনুবাদও করা যায়।</p>
+        <p lang="en">Yes. The whole browser works in Bangla and English, and pages in other languages can be translated with one click.</p>
+      </details>
+      <details>
+        <summary lang="bn">বাচ্চা PIN জেনে গেলে?</summary><summary lang="en">What if my child learns the PIN?</summary>
+        <p lang="bn">অভিভাবকের প্রোফাইল থেকে যেকোনো সময় PIN বদলানো যায়। পরপর ৫ বার ভুল PIN দিলে ১৫ মিনিট লক থাকে।</p>
+        <p lang="en">Change it any time from the parent profile. After 5 wrong tries in a row, PIN entry locks for 15 minutes.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <h2 lang="bn">বাংলাদেশে তৈরি, পরিবারের জন্য।</h2>
+      <h2 lang="en">Made in Bangladesh, for families.</h2>
+      <p lang="bn">KYRO শীঘ্রই Microsoft Store-এ আসছে। আগে ব্যবহার করে দেখতে চাইলে ইমেইল করুন।</p>
+      <p lang="en">KYRO is coming soon to the Microsoft Store. Email us if you'd like to try it first.</p>
+      <div class="cta">
+        <a class="btn main" href="mailto:zhasan02@gmail.com?subject=KYRO%20early%20access"><span lang="bn">আগে পেতে ইমেইল করুন</span><span lang="en">Email for early access</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KYRO</span>
+    <nav>
+      <a href="privacy.html"><span lang="bn">প্রাইভেসি নীতি</span><span lang="en">Privacy policy</span></a>
+      <a href="mailto:zhasan02@gmail.com"><span lang="bn">যোগাযোগ</span><span lang="en">Contact</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function mark() {
+      document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === root.dataset.lang)); });
+    }
+    document.querySelectorAll('[data-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        root.dataset.lang = b.dataset.set; root.lang = b.dataset.set;
+        try { localStorage.setItem('kyro-lang', b.dataset.set); } catch (e) {}
+        mark();
+      });
+    });
+    mark();
+  })();
+</script>
+</body>
+</html>
